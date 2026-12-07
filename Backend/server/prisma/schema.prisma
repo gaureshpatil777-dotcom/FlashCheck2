@@ -1,0 +1,367 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  STUDENT
+  TEACHER
+  MANAGEMENT
+}
+
+enum SessionStatus {
+  ACTIVE
+  CLOSED
+  FINALIZED
+}
+
+enum RosterStatus {
+  PENDING
+  PRESENT
+  ABSENT
+  EXCUSED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  EXCUSED
+}
+
+enum MarkMethod {
+  QR
+  MANUAL
+  AUTO_FINALIZE
+  ADMIN_CORRECTION
+}
+
+model User {
+  id           String    @id @default(cuid())
+  erpId        String    @unique
+  email        String    @unique
+  fullName     String
+  passwordHash String
+  role         UserRole
+  isActive     Boolean   @default(true)
+  isDemo       Boolean   @default(false)
+  avatarUrl    String?
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  studentProfile        Student?
+  teacherProfile        Teacher?
+  authSessions          AuthSession[]
+  auditLogs             AuditLog[]
+  notifications         Notification[]
+  markedAttendance      AttendanceRecord[]     @relation("MarkedByUser")
+  attendanceCorrections AttendanceCorrection[] @relation("CorrectedByUser")
+
+  @@index([role, isActive])
+  @@index([isDemo])
+}
+
+model AuthSession {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ipAddress String?
+  userAgent String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Class {
+  id         String   @id @default(cuid())
+  code       String   @unique
+  name       String
+  department String
+  semester   String
+  isActive   Boolean  @default(true)
+  isDemo     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  divisions           Division[]
+  students            Student[]
+  enrollments         Enrollment[]
+  teachingAssignments TeachingAssignment[]
+  attendanceSessions  AttendanceSession[]
+
+  @@index([department, isActive])
+}
+
+model Division {
+  id        String   @id @default(cuid())
+  name      String
+  code      String
+  classId   String
+  class     Class    @relation(fields: [classId], references: [id], onDelete: Restrict)
+  isActive  Boolean  @default(true)
+  isDemo    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  students            Student[]
+  enrollments         Enrollment[]
+  teachingAssignments TeachingAssignment[]
+  attendanceSessions  AttendanceSession[]
+
+  @@unique([classId, name])
+  @@unique([classId, code])
+  @@index([classId, isActive])
+}
+
+model Subject {
+  id         String   @id @default(cuid())
+  code       String   @unique
+  name       String
+  department String
+  credits    Int      @default(4)
+  isActive   Boolean  @default(true)
+  isDemo     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  enrollments         Enrollment[]
+  teachingAssignments TeachingAssignment[]
+  attendanceSessions  AttendanceSession[]
+
+  @@index([department, isActive])
+}
+
+model Student {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  erpId      String   @unique
+  rollNumber String?
+  classId    String
+  class      Class    @relation(fields: [classId], references: [id], onDelete: Restrict)
+  divisionId String
+  division   Division @relation(fields: [divisionId], references: [id], onDelete: Restrict)
+  phone      String?
+  isDemo     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  enrollments       Enrollment[]
+  sessionRosters    SessionRoster[]
+  attendanceRecords AttendanceRecord[]
+
+  @@index([classId, divisionId])
+  @@index([isDemo])
+}
+
+model Teacher {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  erpId       String   @unique
+  department  String
+  designation String   @default("Faculty")
+  phone       String?
+  isDemo      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  teachingAssignments TeachingAssignment[]
+  attendanceSessions  AttendanceSession[]
+
+  @@index([department])
+  @@index([isDemo])
+}
+
+model Enrollment {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  subjectId  String
+  subject    Subject  @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  classId    String
+  class      Class    @relation(fields: [classId], references: [id], onDelete: Restrict)
+  divisionId String
+  division   Division @relation(fields: [divisionId], references: [id], onDelete: Restrict)
+  isActive   Boolean  @default(true)
+  isDemo     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([studentId, subjectId])
+  @@index([classId, divisionId, subjectId, isActive])
+}
+
+model TeachingAssignment {
+  id         String   @id @default(cuid())
+  teacherId  String
+  teacher    Teacher  @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+  classId    String
+  class      Class    @relation(fields: [classId], references: [id], onDelete: Restrict)
+  divisionId String
+  division   Division @relation(fields: [divisionId], references: [id], onDelete: Restrict)
+  subjectId  String
+  subject    Subject  @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  isActive   Boolean  @default(true)
+  isDemo     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  attendanceSessions AttendanceSession[]
+
+  @@unique([teacherId, classId, divisionId, subjectId])
+  @@index([teacherId, isActive])
+}
+
+model AttendanceSession {
+  id                    String             @id @default(cuid())
+  sessionCode           String             @unique
+  teacherId             String
+  teacher               Teacher            @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+  teachingAssignmentId  String
+  teachingAssignment    TeachingAssignment @relation(fields: [teachingAssignmentId], references: [id], onDelete: Restrict)
+  classId               String
+  class                 Class              @relation(fields: [classId], references: [id], onDelete: Restrict)
+  divisionId            String
+  division              Division           @relation(fields: [divisionId], references: [id], onDelete: Restrict)
+  subjectId             String
+  subject               Subject            @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  room                  String?
+  status                SessionStatus      @default(ACTIVE)
+  qrRotationIntervalSec Int                @default(15)
+  qrNonce               String
+  startedAt             DateTime           @default(now())
+  closedAt              DateTime?
+  finalizedAt           DateTime?
+  isDemo                Boolean            @default(false)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  rosters           SessionRoster[]
+  attendanceRecords AttendanceRecord[]
+
+  @@index([teacherId, status])
+  @@index([classId, divisionId, subjectId, startedAt])
+  @@index([status, startedAt])
+}
+
+model SessionRoster {
+  id             String            @id @default(cuid())
+  sessionId      String
+  session        AttendanceSession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  studentId      String
+  student        Student           @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  status         RosterStatus      @default(PENDING)
+  markedMethod   MarkMethod?
+  markedAt       DateTime?
+  markedByUserId String?
+  overrideReason String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@unique([sessionId, studentId])
+  @@index([sessionId, status])
+  @@index([studentId])
+}
+
+model AttendanceRecord {
+  id             String            @id @default(cuid())
+  sessionId      String
+  session        AttendanceSession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  studentId      String
+  student        Student           @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  status         AttendanceStatus
+  source         MarkMethod
+  idempotencyKey String?           @unique
+  qrTokenId      String?
+  latitude       Float?
+  longitude      Float?
+  distanceMeters Float?
+  geoVerified    Boolean           @default(false)
+  markedAt       DateTime          @default(now())
+  markedByUserId String?
+  markedBy       User?             @relation("MarkedByUser", fields: [markedByUserId], references: [id], onDelete: SetNull)
+  note           String?
+  isDemo         Boolean           @default(false)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  corrections AttendanceCorrection[]
+
+  @@unique([sessionId, studentId])
+  @@index([studentId, markedAt])
+  @@index([sessionId, status])
+}
+
+model AttendanceCorrection {
+  id                 String           @id @default(cuid())
+  attendanceRecordId String
+  attendanceRecord   AttendanceRecord @relation(fields: [attendanceRecordId], references: [id], onDelete: Restrict)
+  sessionId          String
+  studentId          String
+  previousStatus     AttendanceStatus
+  newStatus          AttendanceStatus
+  reason             String
+  correctedByUserId  String
+  correctedBy        User             @relation("CorrectedByUser", fields: [correctedByUserId], references: [id], onDelete: Restrict)
+  createdAt          DateTime         @default(now())
+
+  @@index([attendanceRecordId])
+  @@index([correctedByUserId, createdAt])
+}
+
+model AuditLog {
+  id            String   @id @default(cuid())
+  actorUserId   String?
+  actor         User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  actorRole     String?
+  actorErpId    String?
+  action        String
+  targetType    String
+  targetId      String?
+  previousState String?
+  newState      String?
+  reason        String?
+  ipAddress     String?
+  createdAt     DateTime @default(now())
+
+  @@index([actorUserId, createdAt])
+  @@index([action, createdAt])
+  @@index([targetType, targetId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      String   @default("INFO")
+  isRead    Boolean  @default(false)
+  metadata  String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead, createdAt])
+}
+
+model ApplicationSetting {
+  id                     String   @id @default("default")
+  institutionName        String   @default("FlashCheck V2 Institute")
+  campusLatitude         Float    @default(19.0760)
+  campusLongitude        Float    @default(72.8777)
+  permittedRadiusMeters  Int      @default(150)
+  geolocationEnabled     Boolean  @default(false)
+  qrRotationSeconds      Int      @default(15)
+  lowAttendanceThreshold Int      @default(75)
+  updatedByUserId        String?
+  updatedAt              DateTime @updatedAt
+}

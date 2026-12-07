@@ -1,0 +1,105 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fc-background: 243 246 252;
+  --fc-surface: 243 246 252;
+  --fc-surface-container-lowest: 255 255 255;
+  --fc-surface-container-low: 255 255 255;
+  --fc-surface-container: 238 242 249;
+  --fc-surface-container-high: 226 232 240;
+  --fc-surface-container-highest: 203 213 225;
+  --fc-surface-variant: 226 232 240;
+  --fc-on-background: 22 34 56;
+  --fc-on-surface: 22 34 56;
+  --fc-on-surface-variant: 71 85 105;
+  --fc-inverse-surface: 22 34 56;
+  --fc-inverse-on-surface: 241 245 252;
+  --fc-outline: 100 116 139;
+  --fc-outline-variant: 203 213 225;
+  --fc-primary: 40 111 234;
+  --fc-primary-container: 40 111 234;
+  --fc-on-primary-container: 255 255 255;
+  --fc-secondary: 8 145 178;
+  --fc-on-secondary: 255 255 255;
+  --fc-secondary-container: 8 145 178;
+  --fc-tertiary: 109 92 232;
+  --fc-tertiary-container: 109 92 232;
+  --fc-error: 217 56 74;
+  --fc-error-container: 254 226 226;
+  --fc-warning: 217 119 6;
+  --fc-success: 16 185 129;
+}
+
+html.dark {
+  --fc-background: 14 19 31;
+  --fc-surface: 14 19 31;
+  --fc-surface-container-lowest: 9 14 26;
+  --fc-surface-container-low: 22 27 40;
+  --fc-surface-container: 26 31 44;
+  --fc-surface-container-high: 37 42 55;
+  --fc-surface-container-highest: 48 53 66;
+  --fc-surface-variant: 48 53 66;
+  --fc-on-background: 222 226 244;
+  --fc-on-surface: 222 226 244;
+  --fc-on-surface-variant: 193 198 214;
+  --fc-inverse-surface: 222 226 244;
+  --fc-inverse-on-surface: 43 48 62;
+  --fc-outline: 139 145 159;
+  --fc-outline-variant: 65 71 84;
+  --fc-primary: 171 199 255;
+  --fc-primary-container: 68 143 255;
+  --fc-on-primary-container: 0 40 89;
+  --fc-secondary: 93 230 255;
+  --fc-on-secondary: 0 54 62;
+  --fc-secondary-container: 0 203 230;
+  --fc-tertiary: 199 191 255;
+  --fc-tertiary-container: 142 127 255;
+  --fc-error: 255 180 171;
+  --fc-error-container: 147 0 10;
+  --fc-warning: 246 185 74;
+  --fc-success: 45 212 167;
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .active-glow {
+    box-shadow: 0 0 24px -4px rgba(57, 139, 255, 0.22);
+  }
+  .qr-glow {
+    box-shadow: 0 0 32px -6px rgba(93, 230, 255, 0.16);
+  }
+}
+
+.theme-orb {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@keyframes scanLaser {
+  0%,
+  100% {
+    top: 12%;
+    opacity: 0.4;
+  }
+  50% {
+    top: 86%;
+    opacity: 1;
+  }
+}
+
+.animate-scan-laser {
+  animation: scanLaser 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
