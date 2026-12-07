@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlashCheck V2 — Student Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#c7bfff",
+            "surface-variant": "#303542",
+            "surface-container": "#1a1f2c",
+            "inverse-primary": "#005cbb",
+            "primary-container": "#448fff",
+            "on-secondary-fixed": "#001f25",
+            "surface": "#0e131f",
+            "primary-fixed-dim": "#abc7ff",
+            "secondary": "#5de6ff",
+            "tertiary-fixed": "#e4dfff",
+            "inverse-surface": "#dee2f4",
+            "tertiary": "#c7bfff",
+            "on-tertiary-fixed-variant": "#422db2",
+            "surface-container-high": "#252a37",
+            "on-primary-container": "#002859",
+            "surface-bright": "#343947",
+            "on-tertiary-fixed": "#170065",
+            "on-primary-fixed": "#001b3f",
+            "on-surface-variant": "#c1c6d6",
+            "surface-container-low": "#161b28",
+            "on-tertiary": "#2a039d",
+            "secondary-fixed": "#a2eeff",
+            "secondary-container": "#00cbe6",
+            "surface-container-highest": "#303542",
+            "on-background": "#dee2f4",
+            "on-error": "#690005",
+            "surface-tint": "#abc7ff",
+            "on-secondary": "#00363e",
+            "primary-fixed": "#d7e2ff",
+            "error-container": "#93000a",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#004e5a",
+            "on-surface": "#dee2f4",
+            "on-primary": "#002f66",
+            "surface-dim": "#0e131f",
+            "on-primary-fixed-variant": "#00458f",
+            "secondary-fixed-dim": "#2fd9f4",
+            "primary": "#abc7ff",
+            "on-tertiary-container": "#24008c",
+            "background": "#0e131f",
+            "outline-variant": "#414754",
+            "error": "#ffb4ab",
+            "tertiary-container": "#8e7fff",
+            "inverse-on-surface": "#2b303e",
+            "surface-container-lowest": "#090e1a",
+            "outline": "#8b919f",
+            "on-secondary-container": "#00515d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "mono-metric": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "mono-badge": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "mono-data": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "mono-metric": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "mono-badge": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "mono-data": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .theme-orb {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen antialiased transition-colors duration-300 dark:bg-background dark:text-on-background">
+<div class="max-w-md mx-auto min-h-screen flex flex-col bg-surface dark:bg-surface">
+<!-- Top Utility Bar -->
+<header class="sticky top-0 z-40 w-full bg-surface/85 dark:bg-surface/85 backdrop-blur-md px-space-md py-space-md flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface dark:text-on-surface block leading-none">FlashCheck V2</span>
+<span class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant">Student Portal</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<!-- Notification Bell -->
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full bg-surface-container-low dark:bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-container-low"></span>
+</button>
+<!-- Signature Dark/Light Mode Capsule Toggle -->
+<button aria-checked="true" aria-label="Toggle Dark and Light Mode" class="relative w-[56px] h-[28px] rounded-full bg-surface-container-high dark:bg-surface-container-high border border-primary/30 p-[3px] flex items-center cursor-pointer transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary/40" id="theme-toggle" role="switch" type="button">
+<span class="theme-orb w-[22px] h-[22px] rounded-full bg-secondary shadow-[0_0_10px_rgba(93,230,255,0.65)] translate-x-[28px] flex items-center justify-center" id="theme-orb">
+<span class="material-symbols-outlined text-[13px] text-on-secondary" id="theme-icon" style="font-variation-settings: 'FILL' 1;">dark_mode</span>
+</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-space-md pb-space-xl pt-space-sm space-y-space-lg">
+<!-- Student Profile Header -->
+<section class="rounded-xl bg-surface-container-low dark:bg-surface-container-low border border-outline-variant/20 p-space-md">
+<div class="flex items-start justify-between gap-space-md">
+<div class="space-y-space-xs">
+<p class="font-label-md text-label-md text-secondary">Wednesday, 14 May</p>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface dark:text-on-surface">Good morning, Aarav</h1>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container-high border border-outline-variant/20 font-mono-data text-mono-data text-primary tabular-nums">
+                CS-2024-089
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+                B.Tech CSE • Div A
+              </span>
+</div>
+</div>
+<img class="w-12 h-12 rounded-full object-cover border border-primary/30 shrink-0" data-alt="A clean, modern studio portrait of a young South Asian male university computer science student wearing smart casual attire, set against a soft obsidian-navy background with subtle cyan rim lighting, crisp editorial photography style matching a high-tech dark-mode student dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9uIK5QI04w8LKqMv-LsrnkqM7vukyq1flSD3jYaw769_kQ9LpT3I19mwYtKMnW3bE06oEVhoW_JvYiTGnlg60FWKZah-VmV0MJy9ZuBIpC0DRB0FhvGG0PfkuIZECyObpSgALK5iOueUGEYo7gf3i-W7Jme4lOBY_0W5rxCyD6MGMHMgX3IDYzId2qh27mspACS4h8CCH-kvMygrfwJT6iikds6RhZHdFvOfkRQA"/>
+</div>
+<!-- Prominent Scan Attendance CTA -->
+<button class="mt-space-md w-full py-3.5 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold flex items-center justify-center gap-space-sm shadow-[0_0_24px_-4px_rgba(68,143,255,0.45)] hover:brightness-110 active:scale-[0.98] transition-all" type="button">
+<span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+<span>Scan Attendance</span>
+</button>
+</section>
+<!-- Overall Attendance Donut + Stat Pills -->
+<section class="rounded-xl bg-surface-container-low dark:bg-surface-container-low border border-outline-variant/20 p-space-md">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface">Overall Attendance</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/15 border border-secondary/25 font-mono-badge text-mono-badge text-secondary uppercase">
+            On Track
+          </span>
+</div>
+<div class="flex items-center justify-between gap-space-md">
+<!-- Circular Donut Progress -->
+<div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 120 120">
+<circle class="text-surface-container-highest" cx="60" cy="60" fill="none" r="50" stroke="currentColor" stroke-width="10"></circle>
+<circle class="text-secondary drop-shadow-[0_0_8px_rgba(93,230,255,0.35)]" cx="60" cy="60" fill="none" r="50" stroke="currentColor" stroke-dasharray="314.16" stroke-dashoffset="39.58" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-mono-metric text-mono-metric text-on-surface tabular-nums">87.4%</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Target 75%</span>
+</div>
+</div>
+<!-- Compact Stat Pills -->
+<div class="flex-1 space-y-space-sm">
+<div class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Present</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface tabular-nums">42</span>
+</div>
+<div class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Absent</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface tabular-nums">6</span>
+</div>
+<div class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Total Classes</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface tabular-nums">48</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Subject-wise Horizontal Progress Bars -->
+<section class="rounded-xl bg-surface-container-low dark:bg-surface-container-low border border-outline-variant/20 p-space-md space-y-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface">Subject Breakdown</h2>
+<span class="font-label-md text-label-md text-primary">Sem IV</span>
+</div>
+<div class="space-y-space-md">
+<!-- Data Structures -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">Data Structures</span>
+<span class="font-mono-data text-mono-data text-secondary tabular-nums">92%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-secondary" style="width: 92%"></div>
+</div>
+</div>
+<!-- Operating Systems -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">Operating Systems</span>
+<span class="font-mono-data text-mono-data text-primary tabular-nums">85%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 85%"></div>
+</div>
+</div>
+<!-- Computer Networks -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">Computer Networks</span>
+<span class="font-mono-data text-mono-data text-primary tabular-nums">84%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 84%"></div>
+</div>
+</div>
+<!-- DBMS -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">DBMS</span>
+<span class="font-mono-data text-mono-data text-secondary tabular-nums">88%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-secondary" style="width: 88%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Compact Monthly Attendance Calendar -->
+<section class="rounded-xl bg-surface-container-low dark:bg-surface-container-low border border-outline-variant/20 p-space-md space-y-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface">May 2025</h2>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Present
+            </span>
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-error"></span> Absent
+            </span>
+</div>
+</div>
+<!-- Weekday Headers -->
+<div class="grid grid-cols-7 gap-1 text-center font-label-md text-label-md text-on-surface-variant">
+<span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+</div>
+<!-- Calendar Days Grid -->
+<div class="grid grid-cols-7 gap-1.5 text-center font-mono-data text-mono-data tabular-nums">
+<span class="py-1.5 text-outline-variant">28</span>
+<span class="py-1.5 text-outline-variant">29</span>
+<span class="py-1.5 text-outline-variant">30</span>
+<div class="py-1 rounded-lg bg-surface-container flex flex-col items-center gap-0.5">
+<span class="text-on-surface">1</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<div class="py-1 rounded-lg bg-surface-container flex flex-col items-center gap-0.5">
+<span class="text-on-surface">2</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<span class="py-1.5 text-on-surface-variant">3</span>
+<span class="py-1.5 text-on-surface-variant">4</span>
+<div class="py-1 rounded-lg bg-surface-container flex flex-col items-center gap-0.5">
+<span class="text-on-surface">5</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<div class="py-1 rounded-lg bg-surface-container flex flex-col items-center gap-0.5">
+<span class="text-on-surface">6</span>
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+</div>
+<div class="py-1 rounded-lg bg-surface-container flex flex-col items-center gap-0.5">
+<span class="text-on-surface">7</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<div class="py-1 rounded-lg bg-surface-container flex flex-col items-center gap-0.5">
+<span class="text-on-surface">8</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<div class="py-1 rounded-lg bg-surface-container flex flex-col items-center gap-0.5">
+<span class="text-on-surface">9</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<span class="py-1.5 text-on-surface-variant">10</span>
+<span class="py-1.5 text-on-surface-variant">11</span>
+<div class="py-1 rounded-lg bg-surface-container flex flex-col items-center gap-0.5">
+<span class="text-on-surface">12</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<div class="py-1 rounded-lg bg-surface-container flex flex-col items-center gap-0.5">
+<span class="text-on-surface">13</span>
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+</div>
+<div class="py-1 rounded-lg bg-primary-container/20 border border-primary/40 flex flex-col items-center gap-0.5">
+<span class="text-primary font-semibold">14</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<span class="py-1.5 text-on-surface-variant">15</span>
+<span class="py-1.5 text-on-surface-variant">16</span>
+<span class="py-1.5 text-on-surface-variant">17</span>
+<span class="py-1.5 text-on-surface-variant">18</span>
+</div>
+</section>
+<!-- Recent Attendance Activity List -->
+<section class="rounded-xl bg-surface-container-low dark:bg-surface-container-low border border-outline-variant/20 p-space-md space-y-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface">Recent Activity</h2>
+<button class="font-label-md text-label-md text-primary hover:underline" type="button">View all</button>
+</div>
+<div class="divide-y divide-outline-variant/20">
+<!-- Item 1 -->
+<div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/15 border border-secondary/25 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate">Data Structures</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lab 304 • QR Verified</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container/15 border border-secondary/25 font-mono-badge text-mono-badge text-secondary uppercase">Present</span>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-0.5 tabular-nums">09:04 AM</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-error-container/20 border border-error/25 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate">Operating Systems</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hall A-12 • Missed Window</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container/20 border border-error/25 font-mono-badge text-mono-badge text-error uppercase">Absent</span>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-0.5 tabular-nums">Yesterday</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/15 border border-secondary/25 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate">DBMS</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Room 201 • QR Verified</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container/15 border border-secondary/25 font-mono-badge text-mono-badge text-secondary uppercase">Present</span>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-0.5 tabular-nums">12 May</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const orb = document.getElementById('theme-orb');
+    const icon = document.getElementById('theme-icon');
+
+    function setTheme(isDark) {
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        toggleBtn.setAttribute('aria-checked', 'true');
+        toggleBtn.classList.remove('bg-inverse-surface', 'border-outline-variant');
+        toggleBtn.classList.add('bg-surface-container-high', 'border-primary/30');
+        orb.classList.remove('translate-x-0', 'bg-surface', 'ring-2', 'ring-primary-container', 'shadow-sm');
+        orb.classList.add('translate-x-[28px]', 'bg-secondary', 'shadow-[0_0_10px_rgba(93,230,255,0.65)]');
+        icon.textContent = 'dark_mode';
+        icon.classList.remove('text-primary-container');
+        icon.classList.add('text-on-secondary');
+      } else {
+        htmlEl.classList.remove('dark');
+        toggleBtn.setAttribute('aria-checked', 'false');
+        toggleBtn.classList.remove('bg-surface-container-high', 'border-primary/30');
+        toggleBtn.classList.add('bg-inverse-surface', 'border-outline-variant');
+        orb.classList.remove('translate-x-[28px]', 'bg-secondary', 'shadow-[0_0_10px_rgba(93,230,255,0.65)]');
+        orb.classList.add('translate-x-0', 'bg-surface', 'ring-2', 'ring-primary-container', 'shadow-sm');
+        icon.textContent = 'light_mode';
+        icon.classList.remove('text-on-secondary');
+        icon.classList.add('text-primary-container');
+      }
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const isCurrentlyDark = htmlEl.classList.contains('dark');
+      setTheme(!isCurrentlyDark);
+    });
+  </script>
+</body></html>

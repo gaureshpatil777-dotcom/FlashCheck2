@@ -1,0 +1,41 @@
+{
+  "name": "flashcheck-v2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "FlashCheck V2 — Smart Attendance Management System",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "setup": "npm install && npm --workspace=shared run build && npm --workspace=server run db:generate && npm --workspace=server run db:migrate:deploy",
+    "dev": "concurrently -n SHARED,SERVER,CLIENT -c yellow,cyan,magenta \"npm --workspace=shared run dev\" \"npm --workspace=server run dev\" \"npm --workspace=client run dev\"",
+    "build": "npm --workspace=shared run build && npm --workspace=server run build && npm --workspace=client run build",
+    "start": "npm --workspace=server run start",
+    "start:prod": "npm --workspace=server run start:prod",
+    "typecheck": "npm --workspace=shared run typecheck && npm --workspace=server run typecheck && npm --workspace=client run typecheck",
+    "db:generate": "npm --workspace=server run db:generate",
+    "db:migrate": "npm --workspace=server run db:migrate",
+    "db:migrate:deploy": "npm --workspace=server run db:migrate:deploy",
+    "db:seed": "npm --workspace=server run db:seed",
+    "db:seed:prod": "npm --workspace=server run db:seed:prod",
+    "db:init-admin": "npm --workspace=server run db:init-admin",
+    "db:init-admin:prod": "npm --workspace=server run db:init-admin:prod",
+    "db:reset-demo": "npm --workspace=server run db:reset-demo",
+    "db:backup": "npm --workspace=server run db:backup",
+    "db:restore": "npm --workspace=server run db:restore",
+    "test": "npm --workspace=server run test && npm --workspace=client run test",
+    "test:server": "npm --workspace=server run test",
+    "test:client": "npm --workspace=client run test",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

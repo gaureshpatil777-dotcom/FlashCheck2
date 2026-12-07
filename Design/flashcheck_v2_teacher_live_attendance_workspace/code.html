@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlashCheck V2 — Teacher Live Attendance Workspace</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#c7bfff",
+            "surface-variant": "#303542",
+            "surface-container": "#1a1f2c",
+            "inverse-primary": "#005cbb",
+            "primary-container": "#448fff",
+            "on-secondary-fixed": "#001f25",
+            "surface": "#0e131f",
+            "primary-fixed-dim": "#abc7ff",
+            "secondary": "#5de6ff",
+            "tertiary-fixed": "#e4dfff",
+            "inverse-surface": "#dee2f4",
+            "tertiary": "#c7bfff",
+            "on-tertiary-fixed-variant": "#422db2",
+            "surface-container-high": "#252a37",
+            "on-primary-container": "#002859",
+            "surface-bright": "#343947",
+            "on-tertiary-fixed": "#170065",
+            "on-primary-fixed": "#001b3f",
+            "on-surface-variant": "#c1c6d6",
+            "surface-container-low": "#161b28",
+            "on-tertiary": "#2a039d",
+            "secondary-fixed": "#a2eeff",
+            "secondary-container": "#00cbe6",
+            "surface-container-highest": "#303542",
+            "on-background": "#dee2f4",
+            "on-error": "#690005",
+            "surface-tint": "#abc7ff",
+            "on-secondary": "#00363e",
+            "primary-fixed": "#d7e2ff",
+            "error-container": "#93000a",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#004e5a",
+            "on-surface": "#dee2f4",
+            "on-primary": "#002f66",
+            "surface-dim": "#0e131f",
+            "on-primary-fixed-variant": "#00458f",
+            "secondary-fixed-dim": "#2fd9f4",
+            "primary": "#abc7ff",
+            "on-tertiary-container": "#24008c",
+            "background": "#0e131f",
+            "outline-variant": "#414754",
+            "error": "#ffb4ab",
+            "tertiary-container": "#8e7fff",
+            "inverse-on-surface": "#2b303e",
+            "surface-container-lowest": "#090e1a",
+            "outline": "#8b919f",
+            "on-secondary-container": "#00515d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "mono-metric": [
+              "JetBrains Mono"
+            ],
+            "headline-lg-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "mono-badge": [
+              "JetBrains Mono"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "mono-data": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "mono-metric": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "mono-badge": [
+              "11px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "mono-data": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .active-glow {
+      box-shadow: 0 0 24px -4px rgba(57, 139, 255, 0.22);
+    }
+    .qr-glow {
+      box-shadow: 0 0 32px -6px rgba(93, 230, 255, 0.16);
+    }
+    .capsule-orb {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    html.dark .capsule-orb {
+      transform: translateX(28px);
+      box-shadow: 0 0 10px rgba(93, 230, 255, 0.65);
+    }
+    html:not(.dark) .capsule-orb {
+      transform: translateX(0px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex min-h-screen w-full">
+<aside class="fixed left-0 top-0 h-full w-60 z-50 border-r border-outline-variant/20 dark:border-outline-variant/20 bg-surface-container-low dark:bg-surface-container-lowest flex flex-col justify-between px-space-md py-space-lg transition-all duration-300" id="sidebar">
+<div class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-space-sm overflow-hidden">
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="sidebar-label flex flex-col">
+<span class="font-headline-md text-headline-sm text-on-surface dark:text-on-surface tracking-tight">FlashCheck V2</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-surface-variant">Smart Attendance</span>
+</div>
+</div>
+<button aria-label="Toggle Sidebar" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 active:scale-95" id="collapse-btn" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="chevron_left">chevron_left</span>
+</button>
+</div>
+<nav class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl shrink-0" data-icon="dashboard">dashboard</span>
+<span class="sidebar-label font-label-lg text-label-lg truncate">Command Center</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg bg-primary-container/10 text-primary dark:text-primary font-semibold border-l-2 border-primary active-glow transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl shrink-0" data-icon="qr_code_scanner" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+<span class="sidebar-label font-label-lg text-label-lg truncate">Live Attendance</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl shrink-0" data-icon="group">group</span>
+<span class="sidebar-label font-label-lg text-label-lg truncate">Students &amp; Staff</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl shrink-0" data-icon="analytics">analytics</span>
+<span class="sidebar-label font-label-lg text-label-lg truncate">Telemetry &amp; Reports</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl shrink-0" data-icon="settings">settings</span>
+<span class="sidebar-label font-label-lg text-label-lg truncate">System Settings</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-md border-t border-outline-variant/20">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl shrink-0" data-icon="account_circle">account_circle</span>
+<span class="sidebar-label font-label-lg text-label-lg truncate">Admin Profile</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-error transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl shrink-0" data-icon="logout">logout</span>
+<span class="sidebar-label font-label-lg text-label-lg truncate">Sign Out</span>
+</a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col pl-60 transition-all duration-300 min-w-0" id="main-wrapper">
+<header class="sticky top-0 w-full z-40 border-b border-outline-variant/20 dark:border-outline-variant/20 bg-surface/80 dark:bg-surface/80 backdrop-blur-md flex items-center justify-between px-margin py-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="flex items-center gap-space-sm text-on-surface-variant font-label-lg text-label-lg truncate">
+<span class="text-on-surface-variant">Active Workspace</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface font-semibold truncate">CS-301 Data Structures</span>
+</div>
+<div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/15 border border-secondary/30 text-secondary font-mono-badge text-mono-badge">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span>LIVE • 42/48 Present</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="hidden lg:flex items-center gap-space-md mr-space-sm">
+<a class="font-label-lg text-label-lg text-primary dark:text-primary font-semibold border-b-2 border-primary py-1" href="#">Overview</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface py-1 transition-colors" href="#">Live Stream</a>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-lg bg-surface-container-low border border-outline-variant/20 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span>
+</button>
+<button aria-label="Toggle Dark and Light Mode" class="relative w-14 h-7 rounded-full bg-surface-container-high border border-primary/30 p-0.5 flex items-center cursor-pointer transition-colors duration-300" id="theme-toggle" type="button">
+<span class="capsule-orb w-[22px] h-[22px] rounded-full bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-secondary" data-icon="dark_mode" id="theme-icon">dark_mode</span>
+</span>
+</button>
+<div class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant/30 bg-surface-container shrink-0">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional studio portrait of a university computer science professor in their late thirties, wearing smart-casual dark attire and subtle eyeglasses, set against a softly blurred obsidian-navy technology lab background with cool cyan rim lighting, crisp modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW2tZnNVm6_AcNaNbJsgXm0CLs1t3K2QheEpWPavnIZGWALg3AO4wx56EhakfFYoNhNWoxuxXVmDEegymFjoTGu1X9XRizLiWKazo_pMfY3lOYdhhFiJLz6bjRL1t_ldbGbZpkYRXqk_-7tYex9fvQe3kbr2phHnCF0gEDmwt0EIjNRXYbhxYGLI9v1YQSws5PwzfKUYc5ibGyaDGszeCnhPgtNugUftTfxl2QOmU"/>
+</div>
+</div>
+</header>
+<main class="flex-1 p-margin max-w-[1600px] w-full mx-auto">
+<div class="grid grid-cols-12 gap-gutter">
+<section class="col-span-12 lg:col-span-5 flex flex-col gap-gutter">
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-space-lg flex flex-col justify-between gap-space-lg active-glow">
+<div class="flex items-start justify-between gap-space-md">
+<div>
+<span class="font-mono-badge text-mono-badge text-secondary uppercase tracking-wider">Dynamic QR Gate</span>
+<h1 class="font-headline-md text-headline-md text-on-surface mt-1">CSE Div A • Room 402</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Rotating cryptographic token • 10s interval</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/15 border border-primary/30 text-primary font-mono-badge text-mono-badge">
+<span class="material-symbols-outlined text-sm animate-spin" data-icon="sync">sync</span>
+<span>AUTO-SYNC</span>
+</span>
+</div>
+<div class="flex flex-col items-center justify-center py-space-md">
+<div class="relative p-5 rounded-xl bg-inverse-surface qr-glow border border-secondary/40">
+<svg aria-label="Dynamic Attendance QR Code" class="w-56 h-56 text-surface-container-lowest" fill="currentColor" viewbox="0 0 21 21">
+<path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zm12-2h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3zM9 0h2v2H9V0zm2 2h2v2h-2V2zM9 4h2v2H9V4zm2 2h2v2h-2V6zM9 8h2v2H9V8zm2 2h2v2h-2v-2zM0 9h2v2H0V9zm2 2h2v2H2v-2zm2-2h2v2H4V9zm2 2h2v2H6v-2zm7-2h2v2h-2V9zm2 2h2v2h-2v-2zm2-2h2v2h-2V9zm2 2h2v2h-2v-2zM9 12h2v2H9v-2zm2 2h2v2h-2v-2zm-2 2h2v2H9v-2zm2 2h2v2h-2v-2zm-2 2h2v1H9v-1zm4-6h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2zm2 2h1v2h-1v-2zm-6 2h2v2h-2v-2zm2 2h2v1h-2v-1zm2-2h2v2h-2v-2zm2 2h1v1h-1v-1z"></path>
+</svg>
+</div>
+<div class="mt-space-lg flex items-center gap-space-md bg-surface-container border border-outline-variant/20 rounded-full px-4 py-2">
+<div class="relative w-7 h-7 flex items-center justify-center">
+<svg class="w-7 h-7 -rotate-90" viewbox="0 0 28 28">
+<circle class="text-surface-variant" cx="14" cy="14" fill="none" r="11" stroke="currentColor" stroke-width="2.5"></circle>
+<circle class="text-secondary transition-all duration-1000 linear" cx="14" cy="14" fill="none" id="qr-progress-ring" r="11" stroke="currentColor" stroke-dasharray="69.115" stroke-dashoffset="13.8" stroke-linecap="round" stroke-width="2.5"></circle>
+</svg>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface" id="qr-countdown-text">Refreshing in 08s</span>
+</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant/20 flex items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Session ID</span>
+<span class="font-mono-data text-mono-data text-on-surface">#FC-2025-0301-A</span>
+</div>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-error-container/20 border border-error/40 text-error hover:bg-error-container/30 font-label-lg text-label-lg transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="stop_circle">stop_circle</span>
+<span>End Session &amp; Finalize</span>
+</button>
+</div>
+</div>
+</section>
+<section class="col-span-12 lg:col-span-7 flex flex-col gap-gutter">
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Live Attendance Telemetry</h2>
+<span class="font-mono-metric text-mono-metric text-secondary">87.5%</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-container to-secondary transition-all duration-500" style="width: 87.5%;"></div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm pt-space-xs">
+<div class="bg-surface-container border border-outline-variant/20 rounded-lg px-3 py-2.5 flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Total</span>
+<span class="font-mono-data text-mono-data text-on-surface font-semibold">48</span>
+</div>
+<div class="bg-surface-container border border-secondary/30 rounded-lg px-3 py-2.5 flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Present</span>
+<span class="font-mono-data text-mono-data text-secondary font-semibold">42</span>
+</div>
+<div class="bg-surface-container border border-primary/30 rounded-lg px-3 py-2.5 flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary">Pending</span>
+<span class="font-mono-data text-mono-data text-primary font-semibold">4</span>
+</div>
+<div class="bg-surface-container border border-error/30 rounded-lg px-3 py-2.5 flex items-center justify-between">
+<span class="font-label-md text-label-md text-error">Absent</span>
+<span class="font-mono-data text-mono-data text-error font-semibold">2</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-lg text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" data-icon="search">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container border border-outline-variant/25 text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="roster-search" placeholder="Search by student name or ERP ID..." type="text"/>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="filter-btn px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md transition-all" data-filter="all" type="button">All</button>
+<button class="filter-btn px-3 py-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" data-filter="qr" type="button">QR Scanned</button>
+<button class="filter-btn px-3 py-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" data-filter="manual" type="button">Manual</button>
+</div>
+</div>
+<div class="divide-y divide-outline-variant/15" id="roster-list">
+<div class="roster-row py-3 flex items-center justify-between gap-space-sm hover:bg-surface-container/50 px-2 rounded-lg transition-colors" data-erp="2023cs101" data-name="aarav sharma" data-status="qr">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="px-2 py-1 rounded bg-surface-container-high font-mono-data text-mono-data text-on-surface shrink-0">2023CS101</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Aarav Sharma</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/15 border border-secondary/30 text-secondary font-mono-badge text-mono-badge">QR Scanned</span>
+<span class="hidden sm:inline font-mono-data text-mono-data text-on-surface-variant">09:04:12</span>
+<button class="px-2.5 py-1 rounded-lg border border-outline-variant/30 text-on-surface-variant hover:border-error/40 hover:text-error font-label-md text-label-md transition-colors" type="button">Mark Absent</button>
+</div>
+</div>
+<div class="roster-row py-3 flex items-center justify-between gap-space-sm hover:bg-surface-container/50 px-2 rounded-lg transition-colors" data-erp="2023cs104" data-name="diya patel" data-status="manual">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="px-2 py-1 rounded bg-surface-container-high font-mono-data text-mono-data text-on-surface shrink-0">2023CS104</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Diya Patel</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container/15 border border-tertiary/30 text-tertiary font-mono-badge text-mono-badge">Manual Override</span>
+<span class="hidden sm:inline font-mono-data text-mono-data text-on-surface-variant">09:02:45</span>
+<button class="px-2.5 py-1 rounded-lg border border-outline-variant/30 text-on-surface-variant hover:border-error/40 hover:text-error font-label-md text-label-md transition-colors" type="button">Mark Absent</button>
+</div>
+</div>
+<div class="roster-row py-3 flex items-center justify-between gap-space-sm hover:bg-surface-container/50 px-2 rounded-lg transition-colors" data-erp="2023cs109" data-name="rohan verma" data-status="qr">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="px-2 py-1 rounded bg-surface-container-high font-mono-data text-mono-data text-on-surface shrink-0">2023CS109</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Rohan Verma</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/15 border border-secondary/30 text-secondary font-mono-badge text-mono-badge">QR Scanned</span>
+<span class="hidden sm:inline font-mono-data text-mono-data text-on-surface-variant">09:01:58</span>
+<button class="px-2.5 py-1 rounded-lg border border-outline-variant/30 text-on-surface-variant hover:border-error/40 hover:text-error font-label-md text-label-md transition-colors" type="button">Mark Absent</button>
+</div>
+</div>
+<div class="roster-row py-3 flex items-center justify-between gap-space-sm hover:bg-surface-container/50 px-2 rounded-lg transition-colors" data-erp="2023cs112" data-name="meera nair" data-status="qr">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="px-2 py-1 rounded bg-surface-container-high font-mono-data text-mono-data text-on-surface shrink-0">2023CS112</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Meera Nair</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/15 border border-secondary/30 text-secondary font-mono-badge text-mono-badge">QR Scanned</span>
+<span class="hidden sm:inline font-mono-data text-mono-data text-on-surface-variant">09:01:10</span>
+<button class="px-2.5 py-1 rounded-lg border border-outline-variant/30 text-on-surface-variant hover:border-error/40 hover:text-error font-label-md text-label-md transition-colors" type="button">Mark Absent</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Real-Time Activity Feed</span>
+<span class="font-mono-badge text-mono-badge text-secondary">STREAMING</span>
+</div>
+<div class="flex flex-col gap-1.5 font-body-sm text-body-sm">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span><strong class="text-on-surface">2023CS101</strong> verified via dynamic QR token</span>
+<span class="font-mono-data text-mono-data">2s ago</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span><strong class="text-on-surface">2023CS104</strong> marked present by Teacher Override</span>
+<span class="font-mono-data text-mono-data">1m ago</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<script>
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+    });
+
+    const sidebar = document.getElementById('sidebar');
+    const mainWrapper = document.getElementById('main-wrapper');
+    const collapseBtn = document.getElementById('collapse-btn');
+    const sidebarLabels = document.querySelectorAll('.sidebar-label');
+    let isCollapsed = false;
+
+    collapseBtn.addEventListener('click', () => {
+      isCollapsed = !isCollapsed;
+      if (isCollapsed) {
+        sidebar.classList.replace('w-60', 'w-[72px]');
+        mainWrapper.classList.replace('pl-60', 'pl-[72px]');
+        sidebarLabels.forEach(el => el.classList.add('hidden'));
+        collapseBtn.querySelector('span').textContent = 'chevron_right';
+      } else {
+        sidebar.classList.replace('w-[72px]', 'w-60');
+        mainWrapper.classList.replace('pl-[72px]', 'pl-60');
+        sidebarLabels.forEach(el => el.classList.remove('hidden'));
+        collapseBtn.querySelector('span').textContent = 'chevron_left';
+      }
+    });
+
+    let secondsLeft = 8;
+    const countdownText = document.getElementById('qr-countdown-text');
+    const progressRing = document.getElementById('qr-progress-ring');
+    const circumference = 69.115;
+
+    setInterval(() => {
+      secondsLeft = secondsLeft > 1 ? secondsLeft - 1 : 10;
+      const formatted = String(secondsLeft).padStart(2, '0');
+      countdownText.textContent = `Refreshing in ${formatted}s`;
+      const offset = circumference * (1 - secondsLeft / 10);
+      progressRing.style.strokeDashoffset = offset;
+    }, 1000);
+
+    const searchInput = document.getElementById('roster-search');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const rows = document.querySelectorAll('.roster-row');
+    let activeFilter = 'all';
+
+    function filterRoster() {
+      const query = searchInput.value.trim().toLowerCase();
+      rows.forEach(row => {
+        const name = row.dataset.name;
+        const erp = row.dataset.erp;
+        const status = row.dataset.status;
+        const matchesQuery = name.includes(query) || erp.includes(query);
+        const matchesFilter = activeFilter === 'all' || status === activeFilter;
+        row.style.display = matchesQuery && matchesFilter ? 'flex' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterRoster);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-container');
+          b.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        btn.classList.add('bg-primary-container', 'text-on-primary-container');
+        filterRoster();
+      });
+    });
+  </script>
+</body></html>
