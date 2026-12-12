@@ -44,24 +44,25 @@ To make institutional attendance more secure, transparent, and efficient through
 
 https://flashcheck2-1.onrender.com/
 
+
 ## Demo Credentials
 
-Demo Credentials
+
 FlashCheck V2 — Demo Login Credentials
 ======================================
 Shared Demo Password: Demo-KpupC21Y!9
 
 MANAGEMENT / ADMIN:
-  ERP ID: ADM-2026-0001   | Email: admin@flashcheck.local
+  ERP ID: ADM-2026-0001
 
 TEACHERS:
-  ERP ID: FAC-2026-0108   | Email: elena.vance@flashcheck.local   (CS-301, CS-304)
-  ERP ID: FAC-2026-0112   | Email: rajesh.kulkarni@flashcheck.local (CS-302, CS-303, DS-201)
-  ERP ID: FAC-2026-0119   | Email: maya.deshmukh@flashcheck.local (ME-201)
+  ERP ID: FAC-2026-0108
+  ERP ID: FAC-2026-0112
+  ERP ID: FAC-2026-0119
 
 STUDENTS:
-  ERP ID: 2023CS101       | Email: aarav.sharma@flashcheck.local  (CSE-IV Div A)
-  ERP ID: 2023CS104       | Email: diya.patel@flashcheck.local    (CSE-IV Div A)
-  ERP ID: 2023CS115       | Email: kabir.joshi@flashcheck.local   (CSE-IV Div A)
-  ERP ID: 2023DS201       | Email: liam.oconnor@flashcheck.local  (DS-IV Div A)
-  ERP ID: 2023ME301       | Email: marcus.holloway@flashcheck.local (ME-IV Div A)
+  ERP ID: 2023CS101 (CSE-IV Div A)
+  ERP ID: 2023CS104 (CSE-IV Div A)
+  ERP ID: 2023CS115 (CSE-IV Div A)
+  ERP ID: 2023DS201 (DS-IV Div A)
+  ERP ID: 2023ME301 (ME-IV Div A)
