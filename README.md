@@ -1,4 +1,3 @@
-# FlashCheck2
 # FlashCheck 📲
 ### Smart QR-Based Attendance Management System
 
